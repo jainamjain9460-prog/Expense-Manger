@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Expense - Expense Manager</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Edit Expense</h1>
+            <div class="user-info">
+                <span>👤 {{ user_id }}</span>
+                <a href="/dashboard" class="btn btn-gray btn-small">Back to Dashboard</a>
+            </div>
+        </div>
+        
+        <div class="section">
+            {% if error %}
+            <div class="error">{{ error }}</div>
+            {% endif %}
+            {% if success %}
+            <div class="success">{{ success }}</div>
+            {% endif %}
+            
+            <h2>Edit Expense Details</h2>
+            <form method="POST" action="/edit_expense/{{ expense.expense_id }}">
+                <div class="form-group">
+                    <label>Date:</label>
+                    <input type="date" name="date" value="{{ expense.date }}" required>
+                </div>
+                <div class="form-group">
+                    <label>Category:</label>
+                    <select name="category" required>
+                        <option value="">Select Category</option>
+                        <option value="Food" {% if expense.category == 'Food' %}selected{% endif %}>🍕 Food</option>
+                        <option value="Transport" {% if expense.category == 'Transport' %}selected{% endif %}>🚗 Transport</option>
+                        <option value="Shopping" {% if expense.category == 'Shopping' %}selected{% endif %}>🛍️ Shopping</option>
+                        <option value="Bills" {% if expense.category == 'Bills' %}selected{% endif %}>📄 Bills</option>
+                        <option value="Entertainment" {% if expense.category == 'Entertainment' %}selected{% endif %}>🎬 Entertainment</option>
+                        <option value="Other" {% if expense.category == 'Other' %}selected{% endif %}>📦 Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Amount (₹):</label>
+                    <input type="number" name="amount"  min="0" value="{{ expense.amount }}" required>
+                </div>
+                <div class="form-group">
+                    <label>Note:</label>
+                    <textarea name="note" rows="3">{{ expense.note }}</textarea>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <button type="submit" class="btn btn-primary">Update Expense</button>
+                    <a href="/dashboard" class="btn btn-gray">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

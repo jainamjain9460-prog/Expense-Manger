@@ -1,0 +1,4 @@
+expense_id,user_id,date,category,amount,note
+1,Jainam Jain,2026-02-03,Food,50.0,
+2,jainam,2026-03-14,Shopping,400.0,
+3,prasoon,2026-03-30,Food,280.0,
